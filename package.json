@@ -1,0 +1,25 @@
+{
+  "name": "automated-test-data-generator",
+  "version": "1.0.0",
+  "description": "Dynamic web-based utility for generating mock test datasets in JSON and CSV formats with configurable validation rules.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "test-data",
+    "generator",
+    "mock-data",
+    "json",
+    "csv",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

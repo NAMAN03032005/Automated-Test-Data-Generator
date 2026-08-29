@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Test Data Generator | SEQA Academic PBL Project</title>
+  <meta name="description" content="Dynamic web-based utility for generating mock test datasets in JSON and CSV formats with configurable data types and validation rules.">
+  
+  <!-- Google Fonts: Outfit, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-branding">
+        <div class="logo-badge">
+          <i class="fa-solid fa-database"></i>
+        </div>
+        <div class="logo-info">
+          <h1>Automated Test Data Generator</h1>
+          <p class="header-desc">Dynamic utility to create customizable JSON & CSV mock datasets with configurable validation rules.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-api-health" class="btn btn-health" title="Check Express Backend Status">
+          <span class="status-dot"></span>
+          <span id="health-text">API Checking...</span>
+        </button>
+        <button id="btn-open-templates" class="btn btn-secondary">
+          <i class="fa-solid fa-folder-open"></i>
+          <span>Saved Schemas</span>
+        </button>
+        <button id="btn-save-schema" class="btn btn-secondary">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span>Save Schema</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <main class="workspace">
+      
+      <!-- Left Panel: Dataset Schema Configuration Builder -->
+      <section class="panel builder-panel">
+        <div class="panel-header">
+          <div>
+            <h2><i class="fa-solid fa-sliders"></i> Dataset Configuration</h2>
+            <p class="subtitle">Define fields, select data types, and configure validation rules.</p>
+          </div>
+          <button id="btn-clear-fields" class="btn btn-sm btn-ghost" title="Remove all field cards">
+            <i class="fa-solid fa-trash-can"></i> Clear All
+          </button>
+        </div>
+
+        <!-- Quick Preset Templates Bar -->
+        <div class="quick-templates-bar">
+          <span class="templates-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Quick Presets:</span>
+          <div class="template-pills">
+            <button class="btn-template-pill" data-template="user">User Registration</button>
+            <button class="btn-template-pill" data-template="product">Product Catalog</button>
+            <button class="btn-template-pill" data-template="order">Order Data</button>
+            <button class="btn-template-pill" data-template="banking">Banking Data</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Fields Container -->
+        <div id="fields-container" class="fields-list">
+          <!-- Field Cards populated dynamically via JavaScript -->
+        </div>
+
+        <!-- Dynamic Field Actions -->
+        <div class="field-actions-bar">
+          <button id="btn-add-field" class="btn btn-outline btn-block">
+            <i class="fa-solid fa-plus"></i> Add Field
+          </button>
+        </div>
+
+        <!-- Generation Controls Card -->
+        <div class="generation-card">
+          <div class="form-group">
+            <div class="label-with-note">
+              <label for="record-count-input">
+                <i class="fa-solid fa-list-ol"></i> Number of Records
+              </label>
+              <span class="helper-note">(Maximum 10,000 records)</span>
+            </div>
+            <div class="count-input-group">
+              <input type="number" id="record-count-input" value="10" min="1" max="10000" step="1">
+              <div class="quick-pills">
+                <button class="pill-btn" data-count="10">10</button>
+                <button class="pill-btn" data-count="50">50</button>
+                <button class="pill-btn" data-count="100">100</button>
+                <button class="pill-btn" data-count="500">500</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-generate-data" class="btn btn-primary btn-lg btn-block">
+            <i class="fa-solid fa-bolt"></i> Generate Test Data
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Panel: Data Preview & File Exports -->
+      <section class="panel preview-panel">
+        <div class="panel-header">
+          <div>
+            <h2><i class="fa-solid fa-table"></i> Generated Data Preview</h2>
+            <p class="subtitle">Inspect records returned directly from Express backend.</p>
+          </div>
+
+          <div class="header-right-actions">
+            <!-- View Switcher -->
+            <div id="view-switcher" class="view-switcher" style="display: none;">
+              <button id="btn-view-table" class="view-btn active" data-view="table">
+                <i class="fa-solid fa-table"></i> Table
+              </button>
+              <button id="btn-view-json" class="view-btn" data-view="json">
+                <i class="fa-solid fa-code"></i> JSON
+              </button>
+            </div>
+
+            <!-- Export Actions -->
+            <div id="export-actions" class="export-actions" style="display: none;">
+              <button id="btn-export-json" class="btn btn-export btn-json">
+                <i class="fa-solid fa-file-code"></i> Download JSON
+              </button>
+              <button id="btn-export-csv" class="btn btn-export btn-csv">
+                <i class="fa-solid fa-file-csv"></i> Download CSV
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Stats Bar -->
+        <div id="stats-bar" class="stats-bar" style="display: none;">
+          <div class="success-banner">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Generation Successful</span>
+          </div>
+          <div class="stat-badge">
+            <i class="fa-solid fa-database"></i>
+            <span>Records: <strong id="stat-records">0</strong></span>
+          </div>
+          <div class="stat-badge">
+            <i class="fa-solid fa-columns"></i>
+            <span>Fields: <strong id="stat-fields">0</strong></span>
+          </div>
+          <div class="stat-badge">
+            <i class="fa-solid fa-clock"></i>
+            <span>Execution: <strong id="stat-time">0 ms</strong></span>
+          </div>
+          <div class="stat-badge">
+            <i class="fa-solid fa-hard-drive"></i>
+            <span>Payload Size: <strong id="stat-size">0 KB</strong></span>
+          </div>
+        </div>
+
+        <!-- Preview Body Viewport -->
+        <div class="preview-viewport">
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3>No Test Data Generated</h3>
+            <p>Configure dataset fields on the left and click <strong>Generate Test Data</strong> to process through Express API.</p>
+          </div>
+
+          <!-- Table Container -->
+          <div id="table-container" class="table-container" style="display: none;">
+            <table id="preview-table" class="data-table">
+              <thead id="table-header"></thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+
+          <!-- JSON Code Container -->
+          <div id="json-container" class="json-container" style="display: none;">
+            <div class="json-toolbar">
+              <span class="json-title"><i class="fa-solid fa-code"></i> Raw Express API JSON Output</span>
+              <button id="btn-copy-json" class="btn btn-sm btn-secondary">
+                <i class="fa-solid fa-copy"></i> Copy JSON
+              </button>
+            </div>
+            <pre id="json-code-block" class="json-code-block"><code></code></pre>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Save Schema Modal -->
+    <div id="save-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3><i class="fa-solid fa-floppy-disk"></i> Save Schema Template</h3>
+          <button class="modal-close" id="save-modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="save-schema-form">
+            <div class="form-group">
+              <label for="schema-title-input">Template Title <span class="required-star">*</span></label>
+              <input type="text" id="schema-title-input" placeholder="e.g. Product Catalog" required>
+            </div>
+            <div class="form-group">
+              <label for="schema-desc-input">Description (Optional)</label>
+              <textarea id="schema-desc-input" rows="3" placeholder="Brief details about dataset purpose..."></textarea>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-ghost" id="save-cancel-btn">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save to JSON DB</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saved Schemas Modal -->
+    <div id="templates-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-card modal-lg">
+        <div class="modal-header">
+          <h3><i class="fa-solid fa-folder-open"></i> Saved Schema Templates (JSON Database)</h3>
+          <button class="modal-close" id="templates-modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="templates-grid" class="templates-grid">
+            <!-- Saved schemas populated dynamically from GET /api/schemas -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clear All Confirmation Modal -->
+    <div id="clear-confirm-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3><i class="fa-solid fa-triangle-exclamation" style="color: var(--accent-rose);"></i> Clear Configuration?</h3>
+          <button class="modal-close" id="clear-modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+            This will remove all configured fields from the builder.
+          </p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="clear-cancel-btn">Cancel</button>
+            <button type="button" class="btn btn-danger" id="clear-confirm-btn">Clear All</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Toast System -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

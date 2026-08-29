@@ -1,0 +1,365 @@
+[
+  {
+    "id": "schema_1787993356659_9405",
+    "title": "CAR Company",
+    "description": "",
+    "count": 10,
+    "createdAt": "2026-08-29T08:49:16.659Z",
+    "updatedAt": "2026-08-29T08:49:16.659Z",
+    "fields": [
+      {
+        "id": "fld_1",
+        "name": "CarID",
+        "type": "uuid",
+        "required": true
+      },
+      {
+        "id": "fld_2",
+        "name": "Company",
+        "type": "enum",
+        "choices": [
+          "Toyota",
+          "Hyundai",
+          "BMW",
+          "Mercedes",
+          "Ford",
+          "Tata",
+          "Honda",
+          "Audi"
+        ],
+        "required": true
+      },
+      {
+        "id": "fld_3",
+        "name": "Model",
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 20,
+        "required": true
+      },
+      {
+        "id": "fld_4",
+        "name": "Price",
+        "type": "float",
+        "min": 500000,
+        "max": 10000000,
+        "precision": 2,
+        "required": true
+      },
+      {
+        "id": "fld_5",
+        "name": "Year",
+        "type": "integer",
+        "min": 2018,
+        "max": 2026,
+        "required": true
+      },
+      {
+        "id": "fld_6",
+        "name": "Fuel type",
+        "type": "enum",
+        "choices": [
+          "Petrol",
+          "Diesel",
+          "Electric",
+          "Hybrid"
+        ],
+        "required": true
+      },
+      {
+        "id": "fld_7",
+        "name": "Automatic",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "id": "fld_8",
+        "name": "Mileage",
+        "type": "float",
+        "min": 5,
+        "max": 30,
+        "precision": 2,
+        "required": true
+      },
+      {
+        "id": "fld_9",
+        "name": "Available",
+        "type": "boolean",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "schema_1787992712372_d221",
+    "title": "Product Catalog Quick Preset",
+    "description": "Preset product catalog template",
+    "count": 10,
+    "createdAt": "2026-08-29T08:38:32.372Z",
+    "updatedAt": "2026-08-29T08:38:32.372Z",
+    "fields": [
+      {
+        "id": "field_1",
+        "name": "product",
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 15,
+        "required": true
+      },
+      {
+        "id": "field_2",
+        "name": "price",
+        "type": "float",
+        "min": 10,
+        "max": 5000,
+        "precision": 2,
+        "required": true
+      },
+      {
+        "id": "field_3",
+        "name": "available",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "id": "field_4",
+        "name": "category",
+        "type": "enum",
+        "choices": [
+          "Electronics",
+          "Clothing",
+          "Home",
+          "Books"
+        ],
+        "required": true
+      },
+      {
+        "id": "field_5",
+        "name": "productId",
+        "type": "uuid",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "schema_1787992236935_7fda",
+    "title": "Product Schema Test",
+    "description": "Test product dataset template",
+    "count": 10,
+    "createdAt": "2026-08-29T08:30:36.934Z",
+    "updatedAt": "2026-08-29T08:30:36.934Z",
+    "fields": [
+      {
+        "id": "f1",
+        "name": "product",
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 15,
+        "required": true
+      },
+      {
+        "id": "f2",
+        "name": "price",
+        "type": "float",
+        "min": 100,
+        "max": 5000,
+        "precision": 2,
+        "required": true
+      },
+      {
+        "id": "f3",
+        "name": "available",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "id": "f4",
+        "name": "category",
+        "type": "enum",
+        "choices": [
+          "Electronics",
+          "Clothing",
+          "Food"
+        ],
+        "required": true
+      },
+      {
+        "id": "f5",
+        "name": "productId",
+        "type": "uuid",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "schema_1787980984319_a3af",
+    "title": "Product",
+    "description": "",
+    "createdAt": "2026-08-29T05:23:04.319Z",
+    "updatedAt": "2026-08-29T05:23:04.319Z",
+    "fields": [
+      {
+        "id": "fld_1",
+        "name": "product",
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 15,
+        "required": true
+      },
+      {
+        "id": "fld_2",
+        "name": "price",
+        "type": "float",
+        "min": 100,
+        "max": 5000,
+        "precision": 2,
+        "required": true
+      },
+      {
+        "id": "fld_3",
+        "name": "available",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "id": "fld_4",
+        "name": "category",
+        "type": "enum",
+        "choices": [
+          "Electronics",
+          "Clothing",
+          "Food"
+        ],
+        "required": true
+      },
+      {
+        "id": "fld_5",
+        "name": "productId",
+        "type": "uuid",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "schema_default_user_profile",
+    "title": "User Profile Dataset",
+    "description": "Standard customer profile schema with contact and account details",
+    "createdAt": "2026-08-28T20:00:00.000Z",
+    "updatedAt": "2026-08-28T20:00:00.000Z",
+    "fields": [
+      {
+        "id": "f1",
+        "name": "user_id",
+        "type": "uuid",
+        "required": true
+      },
+      {
+        "id": "f2",
+        "name": "full_name",
+        "type": "string",
+        "minLength": 6,
+        "maxLength": 18,
+        "required": true
+      },
+      {
+        "id": "f3",
+        "name": "email",
+        "type": "email",
+        "required": true
+      },
+      {
+        "id": "f4",
+        "name": "age",
+        "type": "integer",
+        "min": 18,
+        "max": 70,
+        "required": true
+      },
+      {
+        "id": "f5",
+        "name": "user_role",
+        "type": "enum",
+        "choices": [
+          "Customer",
+          "Admin",
+          "Subscriber",
+          "Manager"
+        ],
+        "required": true
+      },
+      {
+        "id": "f6",
+        "name": "joined_date",
+        "type": "date",
+        "startDate": "2023-01-01",
+        "endDate": "2026-08-01",
+        "required": true
+      },
+      {
+        "id": "f7",
+        "name": "is_active",
+        "type": "boolean",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "schema_default_ecommerce_orders",
+    "title": "E-Commerce Order Data",
+    "description": "Transaction records for online store purchases",
+    "createdAt": "2026-08-28T20:00:00.000Z",
+    "updatedAt": "2026-08-28T20:00:00.000Z",
+    "fields": [
+      {
+        "id": "f1",
+        "name": "order_id",
+        "type": "uuid",
+        "required": true
+      },
+      {
+        "id": "f2",
+        "name": "customer_name",
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 20,
+        "required": true
+      },
+      {
+        "id": "f3",
+        "name": "total_amount",
+        "type": "float",
+        "min": 15,
+        "max": 1200,
+        "precision": 2,
+        "required": true
+      },
+      {
+        "id": "f4",
+        "name": "item_count",
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "required": true
+      },
+      {
+        "id": "f5",
+        "name": "payment_status",
+        "type": "enum",
+        "choices": [
+          "Completed",
+          "Pending",
+          "Failed",
+          "Refunded"
+        ],
+        "required": true
+      },
+      {
+        "id": "f6",
+        "name": "order_date",
+        "type": "date",
+        "startDate": "2025-01-01",
+        "endDate": "2026-08-28",
+        "required": true
+      }
+    ]
+  }
+]
