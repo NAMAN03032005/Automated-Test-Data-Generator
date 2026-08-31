@@ -1,5 +1,63 @@
 [
   {
+    "id": "schema_1788110296292_7198",
+    "title": "Banking Data",
+    "description": "",
+    "count": 10,
+    "createdAt": "2026-08-30T17:18:16.291Z",
+    "updatedAt": "2026-08-30T17:18:16.291Z",
+    "fields": [
+      {
+        "id": "fld_1",
+        "name": "account_number",
+        "type": "uuid",
+        "required": true
+      },
+      {
+        "id": "fld_2",
+        "name": "account_holder",
+        "type": "string",
+        "minLength": 6,
+        "maxLength": 20,
+        "required": true
+      },
+      {
+        "id": "fld_3",
+        "name": "balance",
+        "type": "float",
+        "min": 100,
+        "max": 50000,
+        "precision": 2,
+        "required": true
+      },
+      {
+        "id": "fld_4",
+        "name": "account_type",
+        "type": "enum",
+        "choices": [
+          "Savings",
+          "Checking",
+          "Money Market"
+        ],
+        "required": true
+      },
+      {
+        "id": "fld_5",
+        "name": "is_active",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "id": "fld_6",
+        "name": "created_at",
+        "type": "date",
+        "startDate": "2022-01-01",
+        "endDate": "2026-08-01",
+        "required": true
+      }
+    ]
+  },
+  {
     "id": "schema_1787993356659_9405",
     "title": "CAR Company",
     "description": "",
